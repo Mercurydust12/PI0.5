@@ -1,0 +1,12 @@
+exp_id,group,chunk_steps,denoise_steps,precision,compile,chunk_ms,p95_ms,step_ms,ctrl_hz,peak_vram_gb,success_pct,n_success
+A1_chunk5,Chunking,5,10,bfloat16,False,294.96,301.25,58.99,16.95,8.87,100.0,10/10
+A2_baseline_10,Baseline,10,10,bfloat16,False,294.7,299.49,29.47,33.93,8.87,100.0,10/10
+A3_chunk25,Chunking,25,10,bfloat16,False,296.97,302.67,11.88,84.18,8.87,100.0,10/10
+A4_chunk50,Chunking,50,10,bfloat16,False,296.26,300.89,5.93,168.77,8.87,100.0,10/10
+B1_denoise5,Denoising,10,5,bfloat16,False,200.55,203.9,20.05,49.86,8.87,100.0,10/10
+B2_denoise3,Denoising,10,3,bfloat16,False,162.92,165.11,16.29,61.38,8.87,100.0,10/10
+B3_denoise2,Denoising,10,2,bfloat16,False,144.32,146.0,14.43,69.29,8.87,100.0,10/10
+B4_denoise1,Denoising,10,1,bfloat16,False,124.4,125.49,12.44,80.39,8.87,100.0,10/10
+C1_fp32,Accel,10,10,float32,False,350.29,355.36,35.03,28.55,15.739,100.0,10/10
+C2_bf16_compile,Accel,10,10,bfloat16,True,138.12,139.12,13.81,72.4,8.899,100.0,10/10
+C3_int8_vlm,Accel,10,10,INT8(VLM)+bf16,False,453.16,461.89,45.32,22.07,6.178,90.0,9/10

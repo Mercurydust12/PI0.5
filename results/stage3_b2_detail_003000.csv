@@ -1,0 +1,9 @@
+model_tag,model_label,ckpt,suite,ood_mode,pc_success,n_success,n_episodes,avg_chunk_ms,peak_vram_gb
+S3_lora_all,"VLM+Expert LoRA (10.3M, 0.25%)",003000,libero_spatial,clean,30.0,3,10,429.66,8.908
+S3_lora_all,"VLM+Expert LoRA (10.3M, 0.25%)",003000,libero_object,clean,30.0,3,10,426.15,8.908
+S3_lora_all,"VLM+Expert LoRA (10.3M, 0.25%)",003000,libero_goal,clean,0.0,0,10,434.58,8.908
+S3_lora_all,"VLM+Expert LoRA (10.3M, 0.25%)",003000,libero_10,clean,20.0,2,10,428.21,8.908
+S3_freeze_vlm,"Freeze VLM (693.4M, 16.74%)",003000,libero_spatial,clean,0.0,0,10,311.99,8.87
+S3_freeze_vlm,"Freeze VLM (693.4M, 16.74%)",003000,libero_object,clean,0.0,0,10,310.34,8.87
+S3_freeze_vlm,"Freeze VLM (693.4M, 16.74%)",003000,libero_goal,clean,10.0,1,10,310.12,8.87
+S3_freeze_vlm,"Freeze VLM (693.4M, 16.74%)",003000,libero_10,clean,0.0,0,10,319.72,8.87
