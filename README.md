@@ -85,6 +85,31 @@ bash scripts/restore_gpu_env.sh
 
 ### 3. 三阶段一键复现命令
 
+#### 阶段一：推理加速、图编译与显存压缩闭环消融
+
+```bash
+# 1. 一键复现阶段一 20 组消融实验（覆盖 denoise=1/2/3/5/10、chunk=10/25/50、torch.compile 与 INT8 量化）
+# （请将脚本名核对替换为 scripts/ 目录中实际的阶段一评测与出图脚本文件名）
+python -u scripts/<你的阶段一批量消融脚本>.py
+
+# 2. 单组核心加速配置快速复现示例（以最速无损帕累托点：BF16 + torch.compile + N=2 去噪为例）
+python -u scripts/eval_stage2_ood.py \
+  --policy.path=/mnt/workspace/pi05_repro/models/pi05_libero_finetuned \
+  --policy.text_tokenizer_name=/mnt/workspace/pi05_repro/models/paligemma_tokenizer \
+  --policy.device=cuda \
+  --policy.dtype=bfloat16 \
+  --policy.compile_model=true \
+  --policy.n_action_steps=10 \
+  --policy.num_inference_steps=2 \
+  --env.type=libero \
+  --env.task=libero_10 \
+  --eval.batch_size=1 \
+  --eval.n_episodes=1 \
+  --output_dir=/mnt/workspace/pi05_repro/outputs/stage1_compile_d2_demo
+
+# 3. 导出阶段一全套 300 DPI 高清 PNG 图表（fig1, fig2, fig3）
+python scripts/<你的阶段一出图脚本>.py
+
 #### 阶段二：4 套件基线对比与多模态 OOD 压力测试
 ```bash
 # 运行标准闭环评测示例（支持 Clean / 视觉暗光 / 高斯噪声 / 局部遮挡 / 语言改写 / 双模态复合）
