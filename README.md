@@ -109,6 +109,7 @@ python -u scripts/eval_stage2_ood.py \
 
 # 3. 导出阶段一全套 300 DPI 高清 PNG 图表（fig1, fig2, fig3）
 python scripts/<你的阶段一出图脚本>.py
+```
 
 #### 阶段二：4 套件基线对比与多模态 OOD 压力测试
 ```bash
