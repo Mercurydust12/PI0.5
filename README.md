@@ -131,11 +131,11 @@ python scripts/plot_stage3_closed_loop.py
 
 在阶段一中，我们以官方微调版 **`pi05_libero_finetuned`** 为成熟策略靶点，在短时程 `LIBERO-Spatial`（11 组）和长时程多阶段 `LIBERO-10`（9 组）上累计完成了 **20 组在线闭环仿真消融**，系统评估了**流匹配去噪步数（`denoise=1/2/3/5/10`）、开环动作块长度（`chunk=10/25/50`）、`torch.compile` 图编译**与 **`bitsandbytes INT8` 权重量化**四条加速/压缩路径。
 
-![Stage 1 Pareto Frontier](assets/figures/fig1_stage1_pareto.png)
+![Stage 1 Latency Breakdown: Prefill vs. Denoising](assets/figures/fig1_latency_breakdown.png)
 
-![Stage 1 Long-Horizon Ablation](assets/figures/fig2_stage1_long_horizon.png)
+![Stage 1 Spatial vs. LIBERO-10 Long-Horizon Ablation](assets/figures/fig2_spatial_vs_libero10_drop.png)
 
-![Stage 1 Latency and VRAM Breakdown](assets/figures/fig3_stage1_latency_vram.png)
+![Stage 1 VRAM & Latency Pareto Frontier](assets/figures/fig3_vram_latency_pareto.png)
 
 ### 核心洞察
 1. **去噪步数缩减 + `torch.compile` 构筑无损加速帕累托前沿**：将流匹配去噪步数从默认 `10` 步大幅压缩（如 `d=2/3`）并结合图编译，可将单块推理延迟从 **~295–301 ms** 压降至 **~96 ms** 量级，在极低延迟下依然守住高闭环成功率。
